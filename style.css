@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light;
+  --ink: #173142;
+  --muted: #5f7280;
+  --paper: #f6fbef;
+  --panel: #ffffff;
+  --leaf: #7fbf59;
+  --moss: #4f7d3c;
+  --violet: #7b61b8;
+  --coral: #f06f5f;
+  --gold: #f2bf3d;
+  --door: #244e70;
+  --danger: #df4d37;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 16%, rgba(127, 191, 89, 0.18), transparent 28rem),
+    linear-gradient(135deg, #f6fbef 0%, #e8f5f8 52%, #f9f2df 100%);
+  font-family: "Segoe UI", "Noto Sans TC", Arial, sans-serif;
+}
+
+.game-shell {
+  width: min(1060px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 24px 0 32px;
+}
+
+.title-bar,
+.hud,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-bar {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--moss);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 16px;
+  color: #fff;
+  background: var(--door);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(23, 49, 66, 0.18);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.hud {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.hud span,
+.controls span {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid rgba(36, 78, 112, 0.14);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.78);
+  font-weight: 750;
+}
+
+#messageLabel {
+  flex: 1 1 260px;
+  color: var(--violet);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 4px solid rgba(36, 78, 112, 0.2);
+  border-radius: 8px;
+  background: #d8f0d2;
+  box-shadow: 0 22px 60px rgba(23, 49, 66, 0.18);
+}
+
+.controls {
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 680px) {
+  .title-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .hud span,
+  .controls span {
+    width: 100%;
+  }
+}
